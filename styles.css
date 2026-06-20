@@ -1,0 +1,269 @@
+:root {
+  --bg: #f5fbf9;
+  --card: #ffffff;
+  --ink: #10231e;
+  --muted: #60746e;
+  --line: #cfe3dc;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --soft: #ecfdf5;
+  --blue: #2563eb;
+  --green: #15803d;
+  --orange: #ea580c;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --grid: #e5f1ed;
+  --axis: #17342d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, #ccfbf1 0, transparent 30rem),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.hero {
+  padding: 34px clamp(18px, 4vw, 60px);
+  color: #fff;
+  background: linear-gradient(135deg, #042f2e, #0f766e 60%, #5eead4);
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2.05rem, 5vw, 3.8rem);
+}
+
+.hero p {
+  max-width: 980px;
+  margin: 0;
+  color: #ecfeff;
+  line-height: 1.65;
+}
+
+.eyebrow {
+  margin: 0 0 10px !important;
+  color: #ccfbf1 !important;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 45px rgba(6, 78, 59, 0.1);
+}
+
+.controls {
+  align-self: start;
+  position: sticky;
+  top: 18px;
+  padding: 20px;
+}
+
+.controls h2,
+.content-card h2,
+.table-card h2 {
+  margin: 0 0 14px;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+input,
+select,
+button {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  background: #fff;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 900;
+  transition: 0.15s ease;
+}
+
+button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent-dark);
+}
+
+button.secondary:hover {
+  background: var(--soft);
+}
+
+.info-box {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f8fffd;
+}
+
+.info-box h3 {
+  margin: 0 0 8px;
+}
+
+.math-box {
+  overflow-x: auto;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.graph-card {
+  padding: 16px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.content-card,
+.table-card {
+  grid-column: 1 / -1;
+  padding: 20px;
+}
+
+.content-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.content-header select,
+.content-header button {
+  width: min(360px, 100%);
+  margin-top: 0;
+}
+
+.section-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#caseContent {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f8fffd;
+  line-height: 1.65;
+}
+
+#caseContent h3 {
+  margin-top: 0;
+}
+
+.table-wrapper {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f8fffd;
+  color: var(--muted);
+}
+
+footer {
+  padding: 0 18px 28px;
+  color: var(--muted);
+}
+
+@media (max-width: 1060px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-header {
+    flex-direction: column;
+  }
+}
